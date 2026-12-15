@@ -3,19 +3,19 @@
   "data": [
     {
       "title": "Matches",
-      "value": 347
+      "value": 348
     },
     {
       "title": "Upcoming",
-      "value": 6
+      "value": 5
     },
     {
       "title": "Won",
-      "value": 162
+      "value": 163
     },
     {
       "title": "Lost",
-      "value": 172
+      "value": 173
     },
     {
       "title": "Tie",
@@ -35,11 +35,11 @@
     },
     {
       "title": "Toss Won",
-      "value": 172
+      "value": 173
     },
     {
       "title": "Bat First",
-      "value": 91
+      "value": 92
     },
     {
       "title": "Field First",

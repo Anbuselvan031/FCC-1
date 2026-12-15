@@ -3,15 +3,15 @@
 
 export const matchesData = [
   {
-    "id": 28792565,
+    "id": 28938749,
     "type": "upcoming",
     "status": "UPCOMING",
     "matchType": "Limited Overs",
-    "overs": 25,
+    "overs": 30,
     "ballType": "LEATHER",
-    "date": "12 Dec 2026",
+    "date": "19 Dec 2026",
     "time": "8:00 AM IST",
-    "dateTimeRaw": "2026-12-12T02:30:43.000Z",
+    "dateTimeRaw": "2026-12-19T02:30:53.000Z",
     "venue": "Venpaa Sports Academy Ground",
     "city": "Coimbatore",
     "tournament": "Friendly Match",
@@ -22,39 +22,8 @@ export const matchesData = [
       "score": ""
     },
     "opponent": {
-      "name": "TAKE - OFF HITTERS",
-      "logo": "https://media.cricheroes.in/default/teamintital/T.png",
-      "score": ""
-    },
-    "winner": "",
-    "isWonByFCC": null,
-    "result": "",
-    "toss": "",
-    "playerOfTheMatch": null,
-    "scorecard": null
-  },
-  {
-    "id": 28491354,
-    "type": "upcoming",
-    "status": "UPCOMING",
-    "matchType": "Limited Overs",
-    "overs": 25,
-    "ballType": "LEATHER",
-    "date": "13 Dec 2026",
-    "time": "8:00 AM IST",
-    "dateTimeRaw": "2026-12-13T02:30:00.000Z",
-    "venue": "Classic Cricket Ground - Aerocity",
-    "city": "Coimbatore",
-    "tournament": "FAHRENHEIT T25 LEAGUE TOURNAMENT SEASON 1 (Nov 2026 - Jan 2027)",
-    "tournamentRound": "League Matches",
-    "fcc": {
-      "name": "Fahrenheit Cricket Club",
-      "logo": "https://media.cricheroes.in/team_logo/1786358460380_fCa1Oa8BMzeU.jpeg",
-      "score": ""
-    },
-    "opponent": {
-      "name": "Highline Sports",
-      "logo": "https://media.cricheroes.in/team_logo/1761150264142_UXLYrNCYtA82.jpeg",
+      "name": "C4U",
+      "logo": "https://media.cricheroes.in/team_logo/1741497027157_zeQguluNilmC.jpeg",
       "score": ""
     },
     "winner": "",
@@ -178,7 +147,7 @@ export const matchesData = [
     },
     "opponent": {
       "name": "Friends CC",
-      "logo": "https://media.cricheroes.in/team_logo/1749920185049_IXudErYFgSQS.jpeg",
+      "logo": "https://media.cricheroes.in/team_logo/1797318501683_MsWJ95eewfEE.jpg",
       "score": ""
     },
     "winner": "",
@@ -187,6 +156,685 @@ export const matchesData = [
     "toss": "",
     "playerOfTheMatch": null,
     "scorecard": null
+  },
+  {
+    "id": 28491354,
+    "type": "completed",
+    "status": "LOST",
+    "matchType": "Limited Overs",
+    "overs": 25,
+    "ballType": "LEATHER",
+    "date": "13 Dec 2026",
+    "time": "8:11 AM IST",
+    "dateTimeRaw": "2026-12-13T02:41:14.000Z",
+    "venue": "Classic Cricket Ground - Aerocity",
+    "city": "Coimbatore",
+    "tournament": "FAHRENHEIT T25 LEAGUE TOURNAMENT SEASON 1 (Nov 2026 - Jan 2027)",
+    "tournamentRound": "League Matches",
+    "fcc": {
+      "name": "Fahrenheit Cricket Club",
+      "logo": "https://media.cricheroes.in/team_logo/1786358460380_fCa1Oa8BMzeU.jpeg",
+      "score": "148/6"
+    },
+    "opponent": {
+      "name": "Highline Sports",
+      "logo": "https://media.cricheroes.in/team_logo/1761150264142_UXLYrNCYtA82.jpeg",
+      "score": "157/9"
+    },
+    "winner": "Highline Sports",
+    "isWonByFCC": false,
+    "result": "Highline Sports won by 9 runs",
+    "toss": "Highline Sports won the toss and elected to bat",
+    "playerOfTheMatch": {
+      "id": 13774537,
+      "name": "Santhosh Venkat",
+      "performance": "1/25 (5.0) & 6 (5)"
+    },
+    "scorecard": {
+      "toss": "Highline Sports won the toss and elected to bat",
+      "innings": [
+        {
+          "teamName": "Highline Sports",
+          "totalScore": "157/9",
+          "overs": "25.0",
+          "runRate": "6.28",
+          "extras": {
+            "total": 11,
+            "b": 2,
+            "lb": 2,
+            "w": 7,
+            "nb": 0
+          },
+          "batting": [
+            {
+              "player": "Inayath Tamil Interior",
+              "dismissal": "c Mouleeshvar b Vicky",
+              "runs": 8,
+              "balls": 14,
+              "fours": 0,
+              "sixes": 1,
+              "strikeRate": "57.14"
+            },
+            {
+              "player": "SUNIL (SMART 11 CC)",
+              "dismissal": "c Adhithyan  .S b SAAJAN R",
+              "runs": 57,
+              "balls": 54,
+              "fours": 8,
+              "sixes": 2,
+              "strikeRate": "105.56"
+            },
+            {
+              "player": "Deepak Kumar B",
+              "dismissal": "c Selvam S b Caleb Stanly D",
+              "runs": 1,
+              "balls": 8,
+              "fours": 0,
+              "sixes": 0,
+              "strikeRate": "12.50"
+            },
+            {
+              "player": "Som Pranav",
+              "dismissal": "c Kiruthik Vinayak b SAAJAN R",
+              "runs": 10,
+              "balls": 22,
+              "fours": 0,
+              "sixes": 0,
+              "strikeRate": "45.45"
+            },
+            {
+              "player": "Karthi SK  (wk)",
+              "dismissal": "c Adhithyan  .S b Caleb Stanly D",
+              "runs": 7,
+              "balls": 5,
+              "fours": 0,
+              "sixes": 1,
+              "strikeRate": "140.00"
+            },
+            {
+              "player": "Ganapathy",
+              "dismissal": "run out Rishwanth U.H / Selvam S",
+              "runs": 20,
+              "balls": 11,
+              "fours": 4,
+              "sixes": 0,
+              "strikeRate": "181.82"
+            },
+            {
+              "player": "Saravanan (Sandy)",
+              "dismissal": "c Vicky b Caleb Stanly D",
+              "runs": 0,
+              "balls": 4,
+              "fours": 0,
+              "sixes": 0,
+              "strikeRate": "0.00"
+            },
+            {
+              "player": "Santhosh venkat",
+              "dismissal": "b Selvam S",
+              "runs": 6,
+              "balls": 5,
+              "fours": 1,
+              "sixes": 0,
+              "strikeRate": "120.00"
+            },
+            {
+              "player": "Smart 11 CC Sudhakar",
+              "dismissal": "c Adhithyan  .S b Kabilan 7",
+              "runs": 17,
+              "balls": 10,
+              "fours": 3,
+              "sixes": 0,
+              "strikeRate": "170.00"
+            },
+            {
+              "player": "Karthi P L  (c)",
+              "dismissal": "not out",
+              "runs": 11,
+              "balls": 11,
+              "fours": 1,
+              "sixes": 0,
+              "strikeRate": "100.00"
+            },
+            {
+              "player": "Jagadeeskumar Mylsamy",
+              "dismissal": "not out",
+              "runs": 9,
+              "balls": 6,
+              "fours": 1,
+              "sixes": 0,
+              "strikeRate": "150.00"
+            }
+          ],
+          "bowling": [
+            {
+              "bowler": "Vicky  (c)",
+              "overs": "5.0",
+              "maidens": 1,
+              "runs": 18,
+              "wickets": 1,
+              "economy": "3.60"
+            },
+            {
+              "bowler": "Selvam S",
+              "overs": "5.0",
+              "maidens": 0,
+              "runs": 53,
+              "wickets": 1,
+              "economy": "10.60"
+            },
+            {
+              "bowler": "Caleb Stanly D",
+              "overs": "5.0",
+              "maidens": 0,
+              "runs": 29,
+              "wickets": 3,
+              "economy": "5.80"
+            },
+            {
+              "bowler": "Kabilan 7",
+              "overs": "5.0",
+              "maidens": 0,
+              "runs": 28,
+              "wickets": 1,
+              "economy": "5.60"
+            },
+            {
+              "bowler": "SAAJAN R",
+              "overs": "5.0",
+              "maidens": 0,
+              "runs": 25,
+              "wickets": 2,
+              "economy": "5.00"
+            }
+          ]
+        },
+        {
+          "teamName": "Fahrenheit Cricket Club",
+          "totalScore": "148/6",
+          "overs": "25.0",
+          "runRate": "5.92",
+          "extras": {
+            "total": 9,
+            "b": 0,
+            "lb": 0,
+            "w": 8,
+            "nb": 1
+          },
+          "batting": [
+            {
+              "player": "Kiruthik Vinayak",
+              "dismissal": "c Smart 11 CC Sudhakar b SR",
+              "runs": 37,
+              "balls": 41,
+              "fours": 3,
+              "sixes": 1,
+              "strikeRate": "90.24"
+            },
+            {
+              "player": "Mouleeshvar",
+              "dismissal": "lbw b Jagadeeskumar Mylsamy",
+              "runs": 17,
+              "balls": 19,
+              "fours": 2,
+              "sixes": 0,
+              "strikeRate": "89.47"
+            },
+            {
+              "player": "Sam Cladson",
+              "dismissal": "c SUNIL (SMART 11 CC) b Jagadeeskumar Mylsamy",
+              "runs": 0,
+              "balls": 2,
+              "fours": 0,
+              "sixes": 0,
+              "strikeRate": "0.00"
+            },
+            {
+              "player": "Kabilan 7",
+              "dismissal": "c&b Santhosh venkat",
+              "runs": 46,
+              "balls": 53,
+              "fours": 0,
+              "sixes": 4,
+              "strikeRate": "86.79"
+            },
+            {
+              "player": "Anbu",
+              "dismissal": "not out",
+              "runs": 30,
+              "balls": 28,
+              "fours": 0,
+              "sixes": 2,
+              "strikeRate": "107.14"
+            },
+            {
+              "player": "Selvam S",
+              "dismissal": "lbw b Karthi P L",
+              "runs": 7,
+              "balls": 5,
+              "fours": 1,
+              "sixes": 0,
+              "strikeRate": "140.00"
+            },
+            {
+              "player": "Vicky  (c)",
+              "dismissal": "run out Karthi SK",
+              "runs": 2,
+              "balls": 3,
+              "fours": 0,
+              "sixes": 0,
+              "strikeRate": "66.67"
+            },
+            {
+              "player": "Adhithyan  .S",
+              "dismissal": "not out",
+              "runs": 0,
+              "balls": 0,
+              "fours": 0,
+              "sixes": 0,
+              "strikeRate": "0.00"
+            }
+          ],
+          "bowling": [
+            {
+              "bowler": "Santhosh venkat",
+              "overs": "5.0",
+              "maidens": 0,
+              "runs": 25,
+              "wickets": 1,
+              "economy": "5.00"
+            },
+            {
+              "bowler": "Saravanan (Sandy)",
+              "overs": "5.0",
+              "maidens": 0,
+              "runs": 34,
+              "wickets": 0,
+              "economy": "6.80"
+            },
+            {
+              "bowler": "Karthi P L  (c)",
+              "overs": "5.0",
+              "maidens": 0,
+              "runs": 27,
+              "wickets": 1,
+              "economy": "5.40"
+            },
+            {
+              "bowler": "Jagadeeskumar Mylsamy",
+              "overs": "4.0",
+              "maidens": 0,
+              "runs": 20,
+              "wickets": 2,
+              "economy": "5.00"
+            },
+            {
+              "bowler": "Smart 11 CC Sudhakar",
+              "overs": "3.0",
+              "maidens": 0,
+              "runs": 21,
+              "wickets": 0,
+              "economy": "7.00"
+            },
+            {
+              "bowler": "SR",
+              "overs": "3.0",
+              "maidens": 0,
+              "runs": 21,
+              "wickets": 1,
+              "economy": "7.00"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": 28792565,
+    "type": "completed",
+    "status": "WON",
+    "matchType": "Limited Overs",
+    "overs": 25,
+    "ballType": "LEATHER",
+    "date": "12 Dec 2026",
+    "time": "9:15 AM IST",
+    "dateTimeRaw": "2026-12-12T03:45:34.000Z",
+    "venue": "Venpaa Sports Academy Ground",
+    "city": "Coimbatore",
+    "tournament": "Friendly Match",
+    "tournamentRound": "--",
+    "fcc": {
+      "name": "Fahrenheit Cricket Club",
+      "logo": "https://media.cricheroes.in/team_logo/1786358460380_fCa1Oa8BMzeU.jpeg",
+      "score": "167/8"
+    },
+    "opponent": {
+      "name": "TAKE - OFF HITTERS",
+      "logo": "https://media.cricheroes.in/team_logo/1796747021983_7PrbxrsNVcNM.jpg",
+      "score": "144/6"
+    },
+    "winner": "Fahrenheit Cricket Club",
+    "isWonByFCC": true,
+    "result": "Fahrenheit Cricket Club won by 23 runs",
+    "toss": "Fahrenheit Cricket Club won the toss and elected to bat",
+    "playerOfTheMatch": {
+      "id": 6776356,
+      "name": "Sumesh",
+      "performance": "50 (30) & 2/7 (2.0)"
+    },
+    "scorecard": {
+      "toss": "Fahrenheit Cricket Club won the toss and elected to bat",
+      "innings": [
+        {
+          "teamName": "Fahrenheit Cricket Club",
+          "totalScore": "167/8",
+          "overs": "25.0",
+          "runRate": "6.68",
+          "extras": {
+            "total": 11,
+            "b": 1,
+            "lb": 2,
+            "w": 8,
+            "nb": 0
+          },
+          "batting": [
+            {
+              "player": "Surendar",
+              "dismissal": "run out Tyson / Narayanan U",
+              "runs": 0,
+              "balls": 6,
+              "fours": 0,
+              "sixes": 0,
+              "strikeRate": "0.00"
+            },
+            {
+              "player": "Vicky  (c)",
+              "dismissal": "b PrakY",
+              "runs": 24,
+              "balls": 29,
+              "fours": 4,
+              "sixes": 0,
+              "strikeRate": "82.76"
+            },
+            {
+              "player": "Anbu 24  (wk)",
+              "dismissal": "b PrakY",
+              "runs": 31,
+              "balls": 18,
+              "fours": 5,
+              "sixes": 1,
+              "strikeRate": "172.22"
+            },
+            {
+              "player": "Kabilan 7",
+              "dismissal": "c AMAZING  ANTO b Harry",
+              "runs": 10,
+              "balls": 25,
+              "fours": 0,
+              "sixes": 0,
+              "strikeRate": "40.00"
+            },
+            {
+              "player": "Anbu",
+              "dismissal": "c Ranjith Kumar b PrakY",
+              "runs": 32,
+              "balls": 27,
+              "fours": 3,
+              "sixes": 0,
+              "strikeRate": "118.52"
+            },
+            {
+              "player": "Sumesh",
+              "dismissal": "c Ranjith Kumar b Tyson",
+              "runs": 50,
+              "balls": 30,
+              "fours": 6,
+              "sixes": 2,
+              "strikeRate": "166.67"
+            },
+            {
+              "player": "GUGAN",
+              "dismissal": "b Aravind CSK",
+              "runs": 1,
+              "balls": 5,
+              "fours": 0,
+              "sixes": 0,
+              "strikeRate": "20.00"
+            },
+            {
+              "player": "Povesh Povesh",
+              "dismissal": "run out AMAZING  ANTO",
+              "runs": 1,
+              "balls": 4,
+              "fours": 0,
+              "sixes": 0,
+              "strikeRate": "25.00"
+            },
+            {
+              "player": "Sibi",
+              "dismissal": "not out",
+              "runs": 1,
+              "balls": 1,
+              "fours": 0,
+              "sixes": 0,
+              "strikeRate": "100.00"
+            },
+            {
+              "player": "Caleb Stanly D",
+              "dismissal": "not out",
+              "runs": 5,
+              "balls": 4,
+              "fours": 0,
+              "sixes": 0,
+              "strikeRate": "125.00"
+            }
+          ],
+          "bowling": [
+            {
+              "bowler": "Aravind CSK",
+              "overs": "5.0",
+              "maidens": 1,
+              "runs": 20,
+              "wickets": 1,
+              "economy": "4.00"
+            },
+            {
+              "bowler": "Tyson",
+              "overs": "5.0",
+              "maidens": 0,
+              "runs": 28,
+              "wickets": 1,
+              "economy": "5.60"
+            },
+            {
+              "bowler": "PrakY",
+              "overs": "4.5",
+              "maidens": 0,
+              "runs": 21,
+              "wickets": 3,
+              "economy": "4.34"
+            },
+            {
+              "bowler": "Kalanidhi",
+              "overs": "2.0",
+              "maidens": 0,
+              "runs": 24,
+              "wickets": 0,
+              "economy": "12.00"
+            },
+            {
+              "bowler": "AMAZING  ANTO  (c)",
+              "overs": "3.0",
+              "maidens": 0,
+              "runs": 16,
+              "wickets": 0,
+              "economy": "5.33"
+            },
+            {
+              "bowler": "Harry",
+              "overs": "3.0",
+              "maidens": 0,
+              "runs": 23,
+              "wickets": 1,
+              "economy": "7.67"
+            },
+            {
+              "bowler": "Ranjith Kumar",
+              "overs": "2.0",
+              "maidens": 0,
+              "runs": 31,
+              "wickets": 0,
+              "economy": "15.50"
+            }
+          ]
+        },
+        {
+          "teamName": "TAKE - OFF HITTERS",
+          "totalScore": "144/6",
+          "overs": "25.0",
+          "runRate": "5.76",
+          "extras": {
+            "total": 29,
+            "b": 7,
+            "lb": 1,
+            "w": 17,
+            "nb": 4
+          },
+          "batting": [
+            {
+              "player": "AMAZING  ANTO  (c)",
+              "dismissal": "c GUGAN b Jeevesh V",
+              "runs": 30,
+              "balls": 43,
+              "fours": 4,
+              "sixes": 0,
+              "strikeRate": "69.77"
+            },
+            {
+              "player": "Narayanan U  (wk)",
+              "dismissal": "run out Guhan M / Anbu 24",
+              "runs": 8,
+              "balls": 26,
+              "fours": 0,
+              "sixes": 0,
+              "strikeRate": "30.77"
+            },
+            {
+              "player": "Jaya Kumar",
+              "dismissal": "c Vicky b Guhan M",
+              "runs": 1,
+              "balls": 7,
+              "fours": 0,
+              "sixes": 0,
+              "strikeRate": "14.29"
+            },
+            {
+              "player": "Tyson",
+              "dismissal": "c GUGAN b Kabilan 7",
+              "runs": 39,
+              "balls": 34,
+              "fours": 6,
+              "sixes": 0,
+              "strikeRate": "114.71"
+            },
+            {
+              "player": ",,,JK,,,",
+              "dismissal": "c Vicky b Sumesh",
+              "runs": 7,
+              "balls": 6,
+              "fours": 0,
+              "sixes": 1,
+              "strikeRate": "116.67"
+            },
+            {
+              "player": "Aravind CSK",
+              "dismissal": "b Sumesh",
+              "runs": 9,
+              "balls": 7,
+              "fours": 2,
+              "sixes": 0,
+              "strikeRate": "128.57"
+            },
+            {
+              "player": "Ranjith Kumar",
+              "dismissal": "not out",
+              "runs": 15,
+              "balls": 24,
+              "fours": 0,
+              "sixes": 0,
+              "strikeRate": "62.50"
+            },
+            {
+              "player": "Kalanidhi",
+              "dismissal": "not out",
+              "runs": 6,
+              "balls": 6,
+              "fours": 1,
+              "sixes": 0,
+              "strikeRate": "100.00"
+            }
+          ],
+          "bowling": [
+            {
+              "bowler": "Vicky  (c)",
+              "overs": "5.0",
+              "maidens": 1,
+              "runs": 21,
+              "wickets": 0,
+              "economy": "4.20"
+            },
+            {
+              "bowler": "Caleb Stanly D",
+              "overs": "5.0",
+              "maidens": 0,
+              "runs": 31,
+              "wickets": 0,
+              "economy": "6.20"
+            },
+            {
+              "bowler": "Guhan M",
+              "overs": "4.0",
+              "maidens": 1,
+              "runs": 21,
+              "wickets": 1,
+              "economy": "5.25"
+            },
+            {
+              "bowler": "Jeevesh V",
+              "overs": "5.0",
+              "maidens": 0,
+              "runs": 25,
+              "wickets": 1,
+              "economy": "5.00"
+            },
+            {
+              "bowler": "Sumesh",
+              "overs": "2.0",
+              "maidens": 0,
+              "runs": 7,
+              "wickets": 2,
+              "economy": "3.50"
+            },
+            {
+              "bowler": "Sibi",
+              "overs": "2.0",
+              "maidens": 0,
+              "runs": 19,
+              "wickets": 0,
+              "economy": "9.50"
+            },
+            {
+              "bowler": "Kabilan 7",
+              "overs": "2.0",
+              "maidens": 0,
+              "runs": 11,
+              "wickets": 1,
+              "economy": "5.50"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "id": 28491241,
