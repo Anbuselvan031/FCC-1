@@ -6,6 +6,9 @@ export const CRICHEROES_TOURNAMENT_URLS = {
   live: `https://cricheroes.com/tournament/${TOURNAMENT_ID}/${TOURNAMENT_SLUG}/matches/live-matches`,
   past: `https://cricheroes.com/tournament/${TOURNAMENT_ID}/${TOURNAMENT_SLUG}/matches/past-matches`,
   pointTable: `https://cricheroes.com/tournament/${TOURNAMENT_ID}/${TOURNAMENT_SLUG}/point-table`,
+  leaderboard: `https://cricheroes.com/tournament/${TOURNAMENT_ID}/${TOURNAMENT_SLUG}/leaderboard`,
+  overallStats: `https://cricheroes.com/tournament/${TOURNAMENT_ID}/${TOURNAMENT_SLUG}/stats/overall-stats`,
+  boundaryTracker: `https://cricheroes.com/tournament/${TOURNAMENT_ID}/${TOURNAMENT_SLUG}/stats/boundary-tracker`,
 };
 
 const API_HEADERS = {
@@ -295,14 +298,176 @@ async function fetchPointsTable() {
   }
 }
 
+async function fetchJsonSafe(url) {
+  const res = await fetch(url, { headers: API_HEADERS, signal: AbortSignal.timeout(10000) });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
+async function fetchTournamentLeaderboard() {
+  try {
+    const [batRes, bowlRes, fieldRes, mvpRes] = await Promise.all([
+      fetchJsonSafe(`https://api.cricheroes.in/api/v1/leaderboard/get-batting-leaderboard?tournamentId=${TOURNAMENT_ID}&pagesize=30&pageno=1`),
+      fetchJsonSafe(`https://api.cricheroes.in/api/v1/leaderboard/get-bowling-leaderboard?tournamentId=${TOURNAMENT_ID}&pagesize=30&pageno=1`),
+      fetchJsonSafe(`https://api.cricheroes.in/api/v1/leaderboard/get-fielding-leaderboard?tournamentId=${TOURNAMENT_ID}&pagesize=30&pageno=1`),
+      fetchJsonSafe(`https://api.cricheroes.in/api/v1/mvp/get-tournament-player-mvp/${TOURNAMENT_ID}?pagesize=30&pageno=1`),
+    ]);
+
+    const batting = (Array.isArray(batRes?.data) ? batRes.data : []).map((r, i) => ({
+      rank: r.rank || i + 1,
+      playerId: Number(r.player_id),
+      name: r.name || 'Player',
+      photo: r.profile_photo || '',
+      teamId: Number(r.team_id),
+      teamName: r.team_name || '',
+      matches: Number(r.total_match || 0),
+      innings: Number(r.innings || 0),
+      runs: Number(r.total_runs || 0),
+      highestScore: `${r.highest_run ?? 0}${r.highest_run_with_not_out || ''}`,
+      average: r.average ?? '--',
+      strikeRate: r.strike_rate ?? '--',
+      fours: Number(r['4s'] || 0),
+      sixes: Number(r['6s'] || 0),
+      fifties: Number(r['50s'] || 0),
+      centuries: Number(r['100s'] || 0),
+      ballsFaced: Number(r.ball_faced || 0),
+    }));
+
+    const bowling = (Array.isArray(bowlRes?.data) ? bowlRes.data : []).map((r, i) => ({
+      rank: r.rank || i + 1,
+      playerId: Number(r.player_id),
+      name: r.name || 'Player',
+      photo: r.profile_photo || '',
+      teamId: Number(r.team_id),
+      teamName: r.team_name || '',
+      matches: Number(r.total_match || 0),
+      innings: Number(r.innings || 0),
+      overs: String(r.overs || '0.0'),
+      wickets: Number(r.total_wickets || 0),
+      runs: Number(r.runs || 0),
+      maidens: Number(r.maidens || 0),
+      economy: r.economy ?? '--',
+      average: r.avg ?? '--',
+      strikeRate: r.SR ?? '--',
+      bestWickets: Number(r.highest_wicket || 0),
+    }));
+
+    const fielding = (Array.isArray(fieldRes?.data) ? fieldRes.data : []).map((r, i) => ({
+      rank: r.rank || i + 1,
+      playerId: Number(r.player_id),
+      name: r.name || 'Player',
+      photo: r.profile_photo || '',
+      teamId: Number(r.team_id),
+      teamName: r.team_name || '',
+      matches: Number(r.total_match || 0),
+      dismissals: Number(r.total_dismissal || 0),
+      catches: Number(r.catches || 0),
+      caughtBehind: Number(r.caught_behind || 0),
+      runOuts: Number(r.run_outs || 0),
+      stumpings: Number(r.stumpings || 0),
+    }));
+
+    const mvp = (Array.isArray(mvpRes?.data) ? mvpRes.data : []).map((r, i) => ({
+      rank: r.rank || i + 1,
+      playerId: Number(r.player_id),
+      name: r.name || 'Player',
+      photo: r.profile_photo || '',
+      teamId: Number(r.team_id),
+      teamName: r.team_name || '',
+      matches: Number(r.matches || 0),
+      batting: r.batting ?? '0.000',
+      bowling: r.bowling ?? '0.000',
+      fielding: r.fielding ?? '0.000',
+      total: r.total ?? '0.000',
+    }));
+
+    return {
+      ok: Boolean(batRes?.status || bowlRes?.status || fieldRes?.status || mvpRes?.status),
+      batting,
+      bowling,
+      fielding,
+      mvp,
+    };
+  } catch (err) {
+    return { ok: false, error: err.message, batting: [], bowling: [], fielding: [], mvp: [] };
+  }
+}
+
+async function fetchOverallStats() {
+  try {
+    const json = await fetchJsonSafe(`https://api.cricheroes.in/api/v1/tournament/get-tournament-statistic/${TOURNAMENT_ID}`);
+    if (!json.status || !Array.isArray(json.data?.graph_data)) {
+      throw new Error(json.error?.message || 'Overall stats unavailable');
+    }
+    return { ok: true, items: json.data.graph_data };
+  } catch (err) {
+    return { ok: false, error: err.message, items: [] };
+  }
+}
+
+async function fetchBoundaryTracker() {
+  try {
+    const [teamRes, detailRes] = await Promise.all([
+      fetchJsonSafe(`https://api.cricheroes.in/api/v1/special/get-tournament-team-boundary-tracker/${TOURNAMENT_ID}`),
+      fetchJsonSafe(`https://api.cricheroes.in/api/v1/special/get-tournament-boundary-tracker-detail/${TOURNAMENT_ID}`),
+    ]);
+
+    const teams = (Array.isArray(teamRes?.data) ? teamRes.data : []).map((t) => ({
+      teamId: Number(t.team_id),
+      teamName: t.team_name || 'Team',
+      logo: resolveLogoUrl(t.logo),
+      fours: Number(t.total_four || 0),
+      sixes: Number(t.total_six || 0),
+      totalBoundaries: Number(t.total_four || 0) + Number(t.total_six || 0),
+    }));
+
+    const fourCounter = {
+      lastFour: detailRes?.data?.four_counter?.last_four || null,
+      leaderboard: (detailRes?.data?.four_counter?.leaderboard || []).map((p, i) => ({
+        rank: i + 1,
+        playerId: Number(p.player_id),
+        name: p.player_name || 'Player',
+        photo: p.profile_photo || '',
+        teamName: p.team_name || '',
+        totalFours: Number(p.total_four || 0),
+      })),
+    };
+
+    const sixCounter = {
+      lastSix: detailRes?.data?.six_counter?.last_six || null,
+      leaderboard: (detailRes?.data?.six_counter?.leaderboard || []).map((p, i) => ({
+        rank: i + 1,
+        playerId: Number(p.player_id),
+        name: p.player_name || 'Player',
+        photo: p.profile_photo || '',
+        teamName: p.team_name || '',
+        totalSixes: Number(p.total_six || 0),
+      })),
+    };
+
+    return {
+      ok: Boolean(teamRes?.status || detailRes?.status),
+      teams,
+      fourCounter,
+      sixCounter,
+    };
+  } catch (err) {
+    return { ok: false, error: err.message, teams: [], fourCounter: null, sixCounter: null };
+  }
+}
+
 export async function fetchTournamentPayload() {
-  const [detail, upcomingRes, liveRes, pastRes, pointsTableRes] = await Promise.all([
-    fetchTournamentDetail(),
-    fetchCategory('upcoming', 2),
-    fetchCategory('live', 1),
-    fetchCategory('past', 3),
-    fetchPointsTable(),
-  ]);
+  const [detail, upcomingRes, liveRes, pastRes, pointsTableRes, leaderboardRes, overallStatsRes, boundaryTrackerRes] =
+    await Promise.all([
+      fetchTournamentDetail(),
+      fetchCategory('upcoming', 2),
+      fetchCategory('live', 1),
+      fetchCategory('past', 3),
+      fetchPointsTable(),
+      fetchTournamentLeaderboard(),
+      fetchOverallStats(),
+      fetchBoundaryTracker(),
+    ]);
 
   const logoByTeamId = {};
   for (const m of [...upcomingRes.matches, ...liveRes.matches, ...pastRes.matches]) {
@@ -315,7 +480,15 @@ export async function fetchTournamentPayload() {
     standing: (grp.standing || []).map((row) => normalizeStandingRow(row, logoByTeamId)),
   }));
 
-  const anySuccess = upcomingRes.ok || liveRes.ok || pastRes.ok || pointsTableRes.ok;
+  const anySuccess =
+    upcomingRes.ok ||
+    liveRes.ok ||
+    pastRes.ok ||
+    pointsTableRes.ok ||
+    leaderboardRes.ok ||
+    overallStatsRes.ok ||
+    boundaryTrackerRes.ok;
+
   return {
     ok: anySuccess,
     fetchedAt: new Date().toISOString(),
@@ -331,6 +504,9 @@ export async function fetchTournamentPayload() {
       error: pointsTableRes.error || '',
       groups: normalizedPointsGroups,
     },
+    leaderboard: leaderboardRes,
+    overallStats: overallStatsRes,
+    boundaryTracker: boundaryTrackerRes,
   };
 }
 

@@ -21,6 +21,12 @@ export const TOURNAMENT_SOURCE_URLS = {
     'https://cricheroes.com/tournament/2283563/fahrenheit-t25-league-tournament-season-1-nov-2026-jan-2027/matches/past-matches',
   pointTable:
     'https://cricheroes.com/tournament/2283563/fahrenheit-t25-league-tournament-season-1-nov-2026-jan-2027/point-table',
+  leaderboard:
+    'https://cricheroes.com/tournament/2283563/fahrenheit-t25-league-tournament-season-1-nov-2026-jan-2027/leaderboard',
+  overallStats:
+    'https://cricheroes.com/tournament/2283563/fahrenheit-t25-league-tournament-season-1-nov-2026-jan-2027/stats/overall-stats',
+  boundaryTracker:
+    'https://cricheroes.com/tournament/2283563/fahrenheit-t25-league-tournament-season-1-nov-2026-jan-2027/stats/boundary-tracker',
 };
 
 export const tournamentService = {

@@ -15,6 +15,11 @@ import SearchBar from '../components/common/SearchBar';
 import EmptyState from '../components/common/EmptyState';
 import LoadingSkeleton from '../components/common/LoadingSkeleton';
 import TournamentMatchCard from '../components/tournament/TournamentMatchCard';
+import TournamentLeaderboardView from '../components/tournament/TournamentLeaderboardView';
+import {
+  TournamentOverallStatsView,
+  TournamentBoundaryTrackerView,
+} from '../components/tournament/TournamentStatsView';
 import tournamentService, {
   TOURNAMENT_METADATA,
   TOURNAMENT_SOURCE_URLS,
@@ -60,6 +65,9 @@ export default function TournamentPage() {
   const pastMatches = categories.past?.matches || [];
   const pointsTableState = payload?.pointsTable;
   const pointsTableGroups = pointsTableState?.groups || [];
+  const leaderboardState = payload?.leaderboard;
+  const overallStatsState = payload?.overallStats;
+  const boundaryTrackerState = payload?.boundaryTracker;
   const participatingTeams = payload?.detail?.teams || [];
 
   const tabs = useMemo(
@@ -83,13 +91,36 @@ export default function TournamentPage() {
         id: 'POINTS_TABLE',
         label: 'POINTS TABLE',
       },
+      {
+        id: 'LEADERBOARD',
+        label: 'LEADERBOARD',
+      },
+      {
+        id: 'OVERALL_STATS',
+        label: 'OVERALL STATS',
+      },
+      {
+        id: 'BOUNDARY_TRACKER',
+        label: 'BOUNDARY TRACKER',
+      },
     ],
     [categories, upcomingMatches.length, liveMatches.length, pastMatches.length]
   );
 
   const isPointsTableTab = activeTab === 'POINTS_TABLE';
+  const isLeaderboardTab = activeTab === 'LEADERBOARD';
+  const isOverallStatsTab = activeTab === 'OVERALL_STATS';
+  const isBoundaryTrackerTab = activeTab === 'BOUNDARY_TRACKER';
   const activeCategoryKey = activeTab.toLowerCase();
-  const activeCategoryState = isPointsTableTab ? pointsTableState : categories[activeCategoryKey];
+  const activeCategoryState = isPointsTableTab
+    ? pointsTableState
+    : isLeaderboardTab
+    ? leaderboardState
+    : isOverallStatsTab
+    ? overallStatsState
+    : isBoundaryTrackerTab
+    ? boundaryTrackerState
+    : categories[activeCategoryKey];
   const activeRawList =
     activeTab === 'UPCOMING'
       ? upcomingMatches
@@ -120,6 +151,12 @@ export default function TournamentPage() {
 
   const activeSourceUrl = isPointsTableTab
     ? TOURNAMENT_SOURCE_URLS.pointTable
+    : isLeaderboardTab
+    ? TOURNAMENT_SOURCE_URLS.leaderboard
+    : isOverallStatsTab
+    ? TOURNAMENT_SOURCE_URLS.overallStats
+    : isBoundaryTrackerTab
+    ? TOURNAMENT_SOURCE_URLS.boundaryTracker
     : TOURNAMENT_SOURCE_URLS[activeCategoryKey];
 
   const filteredPointsGroups = useMemo(() => {
@@ -576,6 +613,28 @@ export default function TournamentPage() {
             }}
           />
         )
+      ) : isLeaderboardTab ? (
+        <TournamentLeaderboardView
+          leaderboard={leaderboardState}
+          searchQuery={searchQuery}
+          teamFilter={teamFilter}
+          onClearFilters={() => {
+            setSearchQuery('');
+            setTeamFilter('ALL');
+          }}
+        />
+      ) : isOverallStatsTab ? (
+        <TournamentOverallStatsView overallStats={overallStatsState} />
+      ) : isBoundaryTrackerTab ? (
+        <TournamentBoundaryTrackerView
+          boundaryTracker={boundaryTrackerState}
+          searchQuery={searchQuery}
+          teamFilter={teamFilter}
+          onClearFilters={() => {
+            setSearchQuery('');
+            setTeamFilter('ALL');
+          }}
+        />
       ) : activeTab === 'LIVE' && filteredMatches.length === 0 ? (
         <div className="p-10 rounded-2xl bg-[#0d131f]/70 border border-slate-800 text-center space-y-5">
           <div className="w-14 h-14 mx-auto rounded-2xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-400">
