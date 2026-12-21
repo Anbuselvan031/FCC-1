@@ -25,7 +25,7 @@ export const teamData = {
   heroImage: "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?q=80&w=1600&auto=format&fit=crop",
   slogan: "Passion. Performance. Brotherhood.",
   statsSummary: {
-    totalMatches: 348,
+    totalMatches: 349,
     wins: 165,
     losses: 173,
     ties: 3,
@@ -33,7 +33,7 @@ export const teamData = {
     noResult: 4,
     winPercentage: 48.8,
     totalPlayers: playersData.length,
-    upcomingMatches: 3,
+    upcomingMatches: 4,
     tossWon: 175,
     batFirst: 93,
     fieldFirst: 82

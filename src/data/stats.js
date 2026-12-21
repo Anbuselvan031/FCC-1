@@ -4,8 +4,8 @@
 
 export const statsData = {
   "overall": {
-    "totalMatches": 348,
-    "upcoming": 3,
+    "totalMatches": 349,
+    "upcoming": 4,
     "won": 165,
     "lost": 173,
     "tie": 3,
