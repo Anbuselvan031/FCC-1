@@ -3,15 +3,15 @@
   "data": [
     {
       "title": "Matches",
-      "value": 349
+      "value": 350
     },
     {
       "title": "Upcoming",
-      "value": 4
+      "value": 3
     },
     {
       "title": "Won",
-      "value": 165
+      "value": 167
     },
     {
       "title": "Lost",
@@ -31,15 +31,15 @@
     },
     {
       "title": "Win",
-      "value": "48.8%"
+      "value": "49.1%"
     },
     {
       "title": "Toss Won",
-      "value": 175
+      "value": 176
     },
     {
       "title": "Bat First",
-      "value": 93
+      "value": 94
     },
     {
       "title": "Field First",
